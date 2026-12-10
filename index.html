@@ -103,6 +103,7 @@
       </form>
 
       <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <p class="hint" id="sentNote" style="display:none;background:#e8f5e9;border:1px solid #b7e0bd;color:#1b5e20;border-radius:12px;padding:10px;font-weight:700">لو واتساب مفتحش لوحده، اضغط الزرار الأخضر تحت وابعت الرسالة.</p>
       <p class="hint">بالضغط على «اطلب الآن» إنت بتأكد الطلب، وهنكلمك لتأكيد العنوان قبل الشحن.</p>
       <ul class="trust">
         <li>الدفع عند الاستلام</li>
@@ -173,29 +174,16 @@ form.addEventListener("submit", function(e){
   if(name.length < 3){ err.textContent="اكتب اسمك بالكامل."; err.classList.add("show"); return; }
   if(!/^01[0-9]{9}$/.test(phone.replace(/[^0-9]/g,""))){ err.textContent="رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١."; err.classList.add("show"); return; }
   if(!gov){ err.textContent="اختار المحافظة."; err.classList.add("show"); return; }
-  if(!ENDPOINT){ err.textContent="الطلب مش متفعّل دلوقتي. ابعتلنا على واتساب وهنعمله لك."; err.classList.add("show"); return; }
-
-  btn.disabled = true; btn.textContent = "بنبعت طلبك...";
-  var body = new URLSearchParams();
-  body.set("product", P.name);
-  body.set("price", P.price);
-  body.set("name", name);
-  body.set("phone", phone);
-  body.set("gov", gov);
-  body.set("addr", document.getElementById("addr").value.trim());
-  body.set("page", key);
-
-  fetch(ENDPOINT, {method:"POST", mode:"no-cors", body:body})
-    .then(function(){
-      document.querySelector(".card").style.display = "none";
-      document.getElementById("okBox").style.display = "block";
-      window.scrollTo(0,0);
-    })
-    .catch(function(){
-      btn.disabled = false; btn.textContent = "اطلب الآن — الدفع عند الاستلام";
-      err.textContent = "حصلت مشكلة في الإرسال. جرّب تاني أو ابعتلنا على واتساب.";
-      err.classList.add("show");
-    });
+  var msg = "طلب جديد من صفحة المنتج\n"
+    + "المنتج: " + P.name + "\n"
+    + "السعر: " + P.price + "\n"
+    + "الاسم: " + name + "\n"
+    + "الموبايل: " + phone + "\n"
+    + "المحافظة: " + gov + "\n"
+    + "العنوان: " + (document.getElementById("addr").value.trim() || "—");
+  var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  window.location.href = url;
+  document.getElementById("sentNote").style.display = "block";
 });
 </script>
 </body>
