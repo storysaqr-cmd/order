@@ -124,6 +124,7 @@
   <footer>الطلب بيتم تأكيده بالتليفون قبل الشحن. لو عندك أي سؤال كلّمنا على واتساب.</footer>
 </div>
 
+<script src="photos.js"></script>
 <script>
 /* ====== إعدادات ====== */
 var ENDPOINT = "";                       /* عنوان استقبال الطلبات (Apps Script) */
@@ -143,7 +144,7 @@ var key = (location.search.match(/[?&]p=([a-z0-9]+)/i) || [])[1] || "or6";
 var P = PRODUCTS[key] || PRODUCTS.or6;
 if(!PRODUCTS[key]) key = "or6";
 
-document.getElementById("pimg").src = P.img;
+document.getElementById("pimg").src = (typeof PHOTOS!=="undefined" && PHOTOS[key]) ? PHOTOS[key] : P.img;
 document.getElementById("pimg").alt = P.name;
 document.getElementById("pname").textContent = P.name;
 document.getElementById("pprice").textContent = P.price;
