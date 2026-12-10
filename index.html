@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب منتجك — الدفع عند الاستلام</title>
+<meta name="description" content="اطلب منتجك الآن، الدفع عند الاستلام، والتوصيل لكل محافظات مصر.">
+<style>
+  :root{
+    --green:#0f8a4a; --yellow:#ffc107; --ink:#12211a; --muted:#5b6b62;
+    --bg:#f6f7f4; --card:#ffffff; --line:#e3e6e1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+  .top{display:flex;align-items:center;gap:8px;padding:6px 2px 12px;font-size:13px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(18,33,26,.06)}
+  .hero{position:relative;background:#fff}
+  .hero img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+  .body{padding:16px}
+  h1{font-size:20px;line-height:1.45;margin:0 0 8px}
+  .price{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}
+  .price b{font-size:30px;color:var(--green);font-weight:800}
+  .price span{font-size:14px;color:var(--muted)}
+  .benefit{background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:10px 12px;font-size:14px;color:#6b5300;margin:0 0 14px}
+  .ship{font-size:13px;color:var(--muted);margin:0 0 16px}
+  form{display:grid;gap:12px}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+  input,select,textarea{
+    width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:16px;font-family:inherit;background:#fff;color:var(--ink);
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(15,138,74,.12)}
+  textarea{resize:vertical;min-height:64px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{font-family:inherit;cursor:pointer;border:0;border-radius:14px}
+  .submit{
+    width:100%;padding:16px;background:var(--green);color:#fff;font-size:18px;font-weight:800;
+    margin-top:4px;box-shadow:0 6px 18px rgba(15,138,74,.25);
+  }
+  .submit:active{transform:translateY(1px)}
+  .submit[disabled]{opacity:.6;box-shadow:none}
+  .wa{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;
+    background:#25d366;color:#fff;font-size:16px;font-weight:700;text-decoration:none;margin-top:10px;
+  }
+  .hint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
+  .trust{display:flex;gap:10px;margin:16px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+  .trust li{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+  .ok{display:none;text-align:center;padding:26px 10px}
+  .ok.show{display:block}
+  .ok .tick{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .ok h2{margin:0 0 8px;font-size:20px}
+  .ok p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .err{display:none;background:#fdecea;border:1px solid #f5c6c0;color:#8a2318;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+  .err.show{display:block}
+  footer{text-align:center;font-size:12px;color:#8b978f;padding:22px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="dot"></span> متاح للطلب الآن — الدفع عند الاستلام</div>
+
+  <div class="card">
+    <div class="hero">
+      <img id="pimg" src="or6.jpg" alt="">
+      <span class="badge">الدفع عند الاستلام</span>
+    </div>
+    <div class="body">
+      <h1 id="pname">سماعة بلوتوث لاسلكية</h1>
+      <div class="price"><b id="pprice">330 جنيه</b><span>سعر المنتج</span></div>
+      <p class="benefit" id="pbenefit">صوت نقي وبطارية تدوم طول اليوم.</p>
+      <p class="ship">الشحن بيتحدد حسب المحافظة، وبتدفع للمندوب عند الاستلام.</p>
+
+      <form id="orderForm" novalidate>
+        <div>
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" required>
+        </div>
+        <div>
+          <label for="phone">رقم الموبايل</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+        </div>
+        <div>
+          <label for="gov">المحافظة</label>
+          <select id="gov" name="gov" required>
+            <option value="">اختر المحافظة</option>
+          </select>
+        </div>
+        <div>
+          <label for="addr">العنوان بالتفصيل</label>
+          <textarea id="addr" name="addr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+        </div>
+        <button class="submit" id="btn" type="submit">اطلب الآن — الدفع عند الاستلام</button>
+        <div class="err" id="err">حصلت مشكلة في إرسال الطلب. جرّب تاني، أو ابعتلنا على واتساب.</div>
+      </form>
+
+      <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <p class="hint">بالضغط على «اطلب الآن» إنت بتأكد الطلب، وهنكلمك لتأكيد العنوان قبل الشحن.</p>
+      <ul class="trust">
+        <li>الدفع عند الاستلام</li>
+        <li>توصيل لكل المحافظات</li>
+        <li>منتج أصلي</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card ok" id="okBox" style="margin-top:14px">
+    <div class="body ok show">
+      <div class="tick">✓</div>
+      <h2>وصلنا طلبك</h2>
+      <p>هنكلمك على الرقم اللي كتبته لتأكيد الطلب والعنوان. لو مستعجل، كلّمنا على واتساب.</p>
+      <a class="wa" id="waBtn2" href="#" target="_blank" rel="noopener">كلمنا على واتساب</a>
+    </div>
+  </div>
+
+  <footer>الطلب بيتم تأكيده بالتليفون قبل الشحن. لو عندك أي سؤال كلّمنا على واتساب.</footer>
+</div>
+
+<script>
+/* ====== إعدادات ====== */
+var ENDPOINT = "";                       /* عنوان استقبال الطلبات (Apps Script) */
+var WHATSAPP = "201552488196";           /* رقم الواتساب الاحتياطي */
+
+var PRODUCTS = {
+  or6:   {name:"سماعة بلوتوث لاسلكية oraimo OR6", price:"330 جنيه", img:"or6.jpg",   benefit:"بطارية بتقعد معاك طول اليوم وصوت نقي للمكالمات والأغاني."},
+  mktop: {name:"ساعة ذكية MKTOP S11 ميني + ايربودز هدية", price:"650 جنيه", img:"mktop.jpg", benefit:"شاشة AMOLED ومكالمات ومقاومة للمية، ومعاها ايربودز هدية."},
+  shower:{name:"رأس دش يدوي عالي الضغط ٣ أوضاع", price:"240 جنيه", img:"shower.jpg", benefit:"ضغط مية أقوى بـ٣ أوضاع، وزر إيقاف وفلتر مدمج."},
+  dish:  {name:"منظم تجفيف المواعين مايكروفايبر قابل للطي", price:"299 جنيه", img:"dish.jpg",  benefit:"بيتجفف بسرعة وبيتطبق وياخد مساحة صغيرة في المطبخ."},
+  mop:   {name:"مساحة أرضيات مسطحة + جردل + ٢ غيار", price:"495 جنيه", img:"mop.jpg",   benefit:"رأس بيلف ٣٦٠ درجة ومقبض ستانلس، بتنضف الأرضية في دقايق."}
+};
+
+var GOVS = ["القاهرة","الجيزة","الإسكندرية","القليوبية","الشرقية","الدقهلية","المنوفية","الغربية","كفر الشيخ","البحيرة","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
+
+var key = (location.search.match(/[?&]p=([a-z0-9]+)/i) || [])[1] || "or6";
+var P = PRODUCTS[key] || PRODUCTS.or6;
+if(!PRODUCTS[key]) key = "or6";
+
+document.getElementById("pimg").src = P.img;
+document.getElementById("pimg").alt = P.name;
+document.getElementById("pname").textContent = P.name;
+document.getElementById("pprice").textContent = P.price;
+document.getElementById("pbenefit").textContent = P.benefit;
+
+var gsel = document.getElementById("gov");
+GOVS.forEach(function(g){ var o=document.createElement("option"); o.value=g; o.textContent=g; gsel.appendChild(o); });
+
+function waLink(){
+  var t = "عايز أطلب: " + P.name + " — " + P.price + "\nالاسم: \nالمحافظة: ";
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+}
+document.getElementById("waBtn").href = waLink();
+document.getElementById("waBtn2").href = waLink();
+
+var form = document.getElementById("orderForm");
+var btn = document.getElementById("btn");
+var err = document.getElementById("err");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  err.classList.remove("show");
+  var name = document.getElementById("name").value.trim();
+  var phone = document.getElementById("phone").value.trim();
+  var gov = document.getElementById("gov").value;
+  if(name.length < 3){ err.textContent="اكتب اسمك بالكامل."; err.classList.add("show"); return; }
+  if(!/^01[0-9]{9}$/.test(phone.replace(/[^0-9]/g,""))){ err.textContent="رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١."; err.classList.add("show"); return; }
+  if(!gov){ err.textContent="اختار المحافظة."; err.classList.add("show"); return; }
+  if(!ENDPOINT){ err.textContent="الطلب مش متفعّل دلوقتي. ابعتلنا على واتساب وهنعمله لك."; err.classList.add("show"); return; }
+
+  btn.disabled = true; btn.textContent = "بنبعت طلبك...";
+  var body = new URLSearchParams();
+  body.set("product", P.name);
+  body.set("price", P.price);
+  body.set("name", name);
+  body.set("phone", phone);
+  body.set("gov", gov);
+  body.set("addr", document.getElementById("addr").value.trim());
+  body.set("page", key);
+
+  fetch(ENDPOINT, {method:"POST", mode:"no-cors", body:body})
+    .then(function(){
+      document.querySelector(".card").style.display = "none";
+      document.getElementById("okBox").style.display = "block";
+      window.scrollTo(0,0);
+    })
+    .catch(function(){
+      btn.disabled = false; btn.textContent = "اطلب الآن — الدفع عند الاستلام";
+      err.textContent = "حصلت مشكلة في الإرسال. جرّب تاني أو ابعتلنا على واتساب.";
+      err.classList.add("show");
+    });
+});
+</script>
+</body>
+</html>
