@@ -61,12 +61,14 @@
   .ok p{margin:0 0 16px;color:var(--muted);font-size:14px}
   .err{display:none;background:#fdecea;border:1px solid #f5c6c0;color:#8a2318;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
   .err.show{display:block}
+  .paused{background:#fff4e5;border:1.5px solid #ffcc80;border-radius:14px;padding:14px 16px;color:#7a4a00;font-size:15px;margin:0 0 14px}
+  .paused b{display:block;font-size:17px;margin-bottom:6px}
   footer{text-align:center;font-size:12px;color:#8b978f;padding:22px 8px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span class="dot"></span> متاح للطلب الآن — الدفع عند الاستلام</div>
+  <div class="top" style="color:#8a2318;font-weight:700"><span class="dot" style="background:#c62828"></span> الطلبات متوقفة مؤقتًا — مش بنستقبل أوردرات جديدة دلوقتي</div>
 
   <div class="card">
     <div class="hero">
@@ -79,7 +81,12 @@
       <p class="benefit" id="pbenefit">صوت نقي وبطارية تدوم طول اليوم.</p>
       <p class="ship">الشحن بيتحدد حسب المحافظة، وبتدفع للمندوب عند الاستلام.</p>
 
-      <form id="orderForm" novalidate>
+      <div class="paused" id="pausedBox">
+        <b>الطلبات متوقفة مؤقتًا</b>
+        <p>مش بنستقبل طلبات جديدة على الصفحة دي دلوقتي. شكرًا لاهتمامك، وهنرجع نستقبل طلبات تاني قريب إن شاء الله.</p>
+      </div>
+
+      <form id="orderForm" novalidate hidden>
         <div>
           <label for="name">الاسم</label>
           <input id="name" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" required>
@@ -102,9 +109,9 @@
         <div class="err" id="err">حصلت مشكلة في إرسال الطلب. جرّب تاني، أو ابعتلنا على واتساب.</div>
       </form>
 
-      <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="wa" id="waBtn" href="#" aria-disabled="true" style="background:#9e9e9e;pointer-events:none">الطلبات متوقفة مؤقتًا</a>
       <p class="hint" id="sentNote" style="display:none;background:#e8f5e9;border:1px solid #b7e0bd;color:#1b5e20;border-radius:12px;padding:10px;font-weight:700">لو واتساب مفتحش لوحده، اضغط الزرار الأخضر تحت وابعت الرسالة.</p>
-      <p class="hint">بالضغط على «اطلب الآن» إنت بتأكد الطلب، وهنكلمك لتأكيد العنوان قبل الشحن.</p>
+      <p class="hint">مش بنستقبل طلبات جديدة دلوقتي.</p>
       <ul class="trust">
         <li>الدفع عند الاستلام</li>
         <li>توصيل لكل المحافظات</li>
@@ -118,7 +125,7 @@
       <div class="tick">✓</div>
       <h2>وصلنا طلبك</h2>
       <p>هنكلمك على الرقم اللي كتبته لتأكيد الطلب والعنوان. لو مستعجل، كلّمنا على واتساب.</p>
-      <a class="wa" id="waBtn2" href="#" target="_blank" rel="noopener">كلمنا على واتساب</a>
+      <a class="wa" id="waBtn2" href="#" aria-disabled="true" style="background:#9e9e9e;pointer-events:none">الطلبات متوقفة مؤقتًا</a>
     </div>
   </div>
 
@@ -158,8 +165,16 @@ function waLink(){
   var t = "عايز أطلب: " + P.name + " — " + P.price + "\nالاسم: \nالمحافظة: ";
   return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
 }
-document.getElementById("waBtn").href = waLink();
-document.getElementById("waBtn2").href = waLink();
+var pausedBox = document.getElementById("pausedBox");
+if (pausedBox) {
+  ["waBtn","waBtn2"].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b){ b.removeAttribute("href"); b.removeAttribute("target"); b.textContent = "الطلبات متوقفة مؤقتًا"; b.style.background = "#9e9e9e"; b.style.pointerEvents = "none"; }
+  });
+} else {
+  document.getElementById("waBtn").href = waLink();
+  document.getElementById("waBtn2").href = waLink();
+}
 
 var form = document.getElementById("orderForm");
 var btn = document.getElementById("btn");
